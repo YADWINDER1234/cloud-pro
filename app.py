@@ -278,13 +278,13 @@ def match():
 if __name__ == '__main__':
     # Development configuration from environment variables
     debug_mode = os.getenv("FLASK_DEBUG", "True").lower() == "true"
-    port = int(os.getenv("PORT", 5000))
-    host = os.getenv("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", 10000))
+    host = os.environ.get("HOST", "0.0.0.0")
     
     print(f"\n{'='*60}")
     print(f"Smart Portfolio Selector")
     print(f"{'='*60}")
-    print(f"Server running at: http://localhost:{port}")
+    print(f"Server running at: http://{host}:{port}")
     print(f"Debug mode: {debug_mode}")
     print(f"Resume source: AWS S3")
     print(f"S3 URL: {S3_RESUMES_URL}")
