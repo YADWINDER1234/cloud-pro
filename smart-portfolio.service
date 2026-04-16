@@ -1,0 +1,64 @@
+[Unit]
+Description=Smart Portfolio Selector Flask Application
+Documentation=https://github.com/your-org/smart-portfolio-selector
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/smart-portfolio-selector
+
+# Environment variables
+EnvironmentFile=/var/www/smart-portfolio-selector/.env
+
+# Virtual environment
+Environment="PATH=/var/www/smart-portfolio-selector/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+
+# Python path
+Environment="PYTHONUNBUFFERED=1"
+Environment="PYTHONPATH=/var/www/smart-portfolio-selector"
+
+# Start application with Gunicorn
+# Using 4 workers, recommended: (2 × CPU cores) + 1
+ExecStart=/var/www/smart-portfolio-selector/venv/bin/gunicorn \
+    --workers 4 \
+    --worker-class sync \
+    --bind 127.0.0.1:8000 \
+    --access-logfile /var/log/smart-portfolio/access.log \
+    --error-logfile /var/log/smart-portfolio/error.log \
+    --log-level info \
+    --timeout 60 \
+    --graceful-timeout 30 \
+    app:app
+
+# Restart policy
+Restart=on-failure
+RestartSec=10s
+StartLimitInterval=1min
+StartLimitBurst=5
+
+# Security hardening
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+ReadWritePaths=/var/log/smart-portfolio
+
+# Process management
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+# Usage:
+# sudo systemctl daemon-reload
+# sudo systemctl start smart-portfolio
+# sudo systemctl enable smart-portfolio
+# sudo systemctl status smart-portfolio
+# sudo journalctl -u smart-portfolio -f
+# sudo systemctl restart smart-portfolio
+# sudo systemctl stop smart-portfolio

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Smart Portfolio Selector - Premium AI Matching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background with Particles -->
+    <div class="animated-bg"></div>
+    <div class="particles-container"></div>
+    <canvas id="background-canvas" class="bg-canvas"></canvas>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <div class="logo-wrapper">
+                        <span class="logo-icon">🎯</span>
+                    </div>
+                    <h1 class="logo-text">Portfolio<span class="highlight">AI</span></h1>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="#docs" class="nav-link">Docs</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" title="Toggle Theme" aria-label="Toggle dark mode">
+                        <span class="icon">🌙</span>
+                    </button>
+                    <div class="nav-badge animated-badge">
+                        <span class="badge-text">✨ Premium AI</span>
+                        <div class="badge-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero-header" data-scroll>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Find Your
+                    <span class="gradient-text">Perfect Match</span>
+                </h1>
+                <p class="hero-subtitle">AI-powered intelligent candidate matching powered by advanced algorithms</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Candidates</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">0.2s</span>
+                        <span class="stat-label">Response Time</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Job Description Input Section -->
+            <section class="input-section glass-card" data-scroll>
+                <h2 class="section-title">Job Description</h2>
+                <div class="input-wrapper">
+                    <textarea id="job-description" class="job-input" placeholder="Paste your job description here... (e.g., 'We are looking for a Python developer with 3+ years of experience in Flask, REST APIs, and AWS...')" rows="6"></textarea>
+                    <div class="char-counter">
+                        <span id="char-count">0</span> / <span id="char-limit">2000</span> characters
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" id="match-btn" style="flex: 1;">
+                        <span class="btn-text">Find Perfect Match</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                    <button class="btn btn-secondary" id="auto-detect-btn" title="Auto-detect skills from job description">
+                        <span>🔍 Auto-detect Skills</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- JD Analyzer Section -->
+            <section class="analyzer-section glass-card" id="analyzer-section" style="display: none;" data-scroll>
+                <h2 class="section-title">Job Description Analysis</h2>
+                <div class="analyzer-content">
+                    <div class="skills-display">
+                        <h3>Detected Skills (<span id="jd-skill-count">0</span>)</h3>
+                        <div class="skills-list" id="detected-skills"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Animation -->
+            <div class="loading-container" id="loading-container" style="display: none;">
+                <div class="loading-card">
+                    <div class="loader"></div>
+                    <h3>Analyzing and Matching...</h3>
+                    <div class="loading-steps">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Analyzing JD</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Matching Candidates</span>
+                        </div>
+                        <div class="step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Finalizing Results</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section glass-card" id="results-section" style="display: none;" data-scroll>
+                <div class="results-header">
+                    <h2 class="section-title">Best Candidate Match</h2>
+                    <button class="btn btn-secondary" id="download-pdf-btn" style="display: none;">
+                        <span>📄 Download Report</span>
+                    </button>
+                </div>
+
+                <!-- Skill Comparison Chart -->
+                <div class="chart-container" id="chart-container" style="display: none;">
+                    <h3>Skill Comparison</h3>
+                    <canvas id="skillChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Candidates List -->
+                <div class="candidates-container" id="candidates-container"></div>
+
+                <div class="no-results" id="no-results" style="display: none;">
+                    <p>No candidates matched your criteria. Try adjusting the filters.</p>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section" data-scroll>
+                <h2 class="section-title">Advanced Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI-Powered Matching</h3>
+                        <p>Advanced algorithms analyze skills and requirements in real-time</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Lightning Fast</h3>
+                        <p>Get results in milliseconds with optimized search</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Visual Analytics</h3>
+                        <p>Interactive charts and progress indicators</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">📄</div>
+                        <h3>PDF Reports</h3>
+                        <p>Download detailed matching reports for your records</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Modern UI</h3>
+                        <p>Premium glassmorphism design with smooth animations</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Fully Responsive</h3>
+                        <p>Works seamlessly on all devices and screen sizes</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Smart Portfolio Selector. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

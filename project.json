@@ -1,0 +1,329 @@
+{
+  "name": "Smart Portfolio Selector",
+  "version": "1.0.0",
+  "description": "Intelligent candidate matching system using Flask backend and modern web frontend",
+  "keywords": [
+    "flask",
+    "python",
+    "job matching",
+    "candidate selection",
+    "aws",
+    "s3",
+    "portfolio",
+    "resume",
+    "machine learning",
+    "skill matching"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourorg/smart-portfolio-selector"
+  },
+  "homepage": "https://github.com/yourorg/smart-portfolio-selector",
+  "bugs": {
+    "url": "https://github.com/yourorg/smart-portfolio-selector/issues",
+    "email": "support@example.com"
+  },
+  "project": {
+    "goal": "Allow users to input job descriptions and automatically match them with the best candidate portfolios/resumes from AWS S3",
+    "status": "Production Ready",
+    "startDate": "2024-01-01",
+    "targetAudience": [
+      "HR Departments",
+      "Recruitment Teams",
+      "Educational Institutions",
+      "Freelance Marketplaces"
+    ]
+  },
+  "features": [
+    "Modern, responsive UI with dark theme",
+    "Real-time candidate matching algorithm",
+    "AWS S3 integration for resume storage",
+    "AJAX-based form submission",
+    "Loading animations and visual feedback",
+    "Skill highlighting with badges",
+    "Mobile-friendly design",
+    "Error handling and validation",
+    "Performance optimized",
+    "Accessibility features"
+  ],
+  "technologies": {
+    "frontend": {
+      "html": {
+        "version": "5",
+        "description": "Semantic HTML5 markup"
+      },
+      "css": {
+        "version": "3",
+        "description": "CSS Grid, Flexbox, CSS Variables, Animations, Gradients"
+      },
+      "javascript": {
+        "es_version": "ES6+",
+        "description": "Vanilla JS, Fetch API, no jQuery",
+        "libraries": []
+      }
+    },
+    "backend": {
+      "python": {
+        "version": "3.8+",
+        "description": "Python programming language"
+      },
+      "flask": {
+        "version": "2.3.0",
+        "description": "Python web framework"
+      },
+      "requests": {
+        "version": "2.31.0",
+        "description": "HTTP library for Python"
+      },
+      "python-dotenv": {
+        "version": "1.0.0",
+        "description": "Environment variable management"
+      }
+    },
+    "cloud": {
+      "aws_s3": {
+        "description": "Secure resume storage"
+      },
+      "aws_ec2": {
+        "description": "Application deployment"
+      },
+      "aws_cloudfront": {
+        "description": "CDN for static files (optional)"
+      }
+    },
+    "devops": {
+      "docker": {
+        "description": "Containerization"
+      },
+      "docker_compose": {
+        "description": "Multi-container orchestration"
+      },
+      "nginx": {
+        "description": "Reverse proxy and web server"
+      },
+      "systemd": {
+        "description": "Linux service management"
+      },
+      "gunicorn": {
+        "version": "20.1.0+",
+        "description": "Production WSGI server"
+      }
+    }
+  },
+  "projectStructure": {
+    "root": {
+      "app.py": "Main Flask application",
+      "requirements.txt": "Python dependencies",
+      "sample_resumes.json": "Sample resume data",
+      ".env.example": "Environment variables template",
+      ".gitignore": "Git ignore file",
+      "Dockerfile": "Docker container definition",
+      "docker-compose.yml": "Docker Compose configuration",
+      "nginx.conf": "Nginx server configuration",
+      "smart-portfolio.service": "Systemd service file",
+      "setup.bat": "Windows setup script",
+      "setup.sh": "Unix/Linux/macOS setup script",
+      "test_api.py": "API test suite",
+      "README.md": "Main documentation",
+      "SETUP_GUIDE.md": "Detailed setup guide",
+      "API_DOCUMENTATION.md": "API reference"
+    },
+    "templates": {
+      "index.html": "Frontend HTML template"
+    },
+    "static": {
+      "style.css": "CSS styles (dark theme)",
+      "script.js": "JavaScript frontend logic"
+    }
+  },
+  "endpoints": {
+    "home": {
+      "path": "/",
+      "method": "GET",
+      "description": "Serve frontend HTML"
+    },
+    "match": {
+      "path": "/match",
+      "method": "POST",
+      "description": "Find best matching candidate",
+      "requestBody": {
+        "job_description": "string (required)"
+      },
+      "responseBody": {
+        "name": "string",
+        "score": "number (0-100)",
+        "skills": "array of strings"
+      }
+    }
+  },
+  "algorithm": {
+    "type": "Keyword matching with weighted scoring",
+    "steps": [
+      "Extract keywords from job description",
+      "Filter stop words and normalize",
+      "Match keywords against resume skills (case-insensitive)",
+      "Score = (matched_skills / total_skills) * 100",
+      "Return candidate with highest score"
+    ],
+    "complexity": {
+      "time": "O(n * m * k) where n=candidates, m=skills per candidate, k=keywords",
+      "space": "O(m + k)"
+    }
+  },
+  "performance": {
+    "goalResponseTime": "< 2 seconds",
+    "supportedCandidates": "1000+",
+    "concurrentUsers": "100+",
+    "cacheableData": [
+      "Resume data (30 days)",
+      "Static assets (30 days)"
+    ]
+  },
+  "security": {
+    "authentication": "Not required (can be added)",
+    "authorization": "Not required (can be added)",
+    "encryption": {
+      "transit": "HTTPS/TLS 1.2+",
+      "atRest": "AWS S3 encryption for resume data"
+    },
+    "inputValidation": "Server-side validation",
+    "rateLimiting": "Production: 10 req/s (general), 5 req/s (API)",
+    "headers": [
+      "X-Frame-Options: SAMEORIGIN",
+      "X-Content-Type-Options: nosniff",
+      "X-XSS-Protection: 1; mode=block",
+      "Strict-Transport-Security: max-age=31536000",
+      "Content-Security-Policy: strict"
+    ]
+  },
+  "deployment": {
+    "development": {
+      "platform": "Local machine",
+      "command": "python app.py",
+      "url": "http://localhost:5000",
+      "port": 5000
+    },
+    "production": {
+      "platforms": [
+        "AWS EC2",
+        "Docker/Kubernetes",
+        "AWS ECS",
+        "AWS App Runner"
+      ],
+      "server": "Gunicorn (4+ workers)",
+      "reverseProxy": "Nginx",
+      "ssl": "Let's Encrypt (certbot)",
+      "port": 8000,
+      "url": "https://your-domain.com"
+    }
+  },
+  "scalability": {
+    "currentLimit": "Single machine",
+    "futureEnhancements": [
+      "Load balancer for multiple app servers",
+      "Redis cache for resume data",
+      "Database (PostgreSQL) for persistent storage",
+      "Elasticsearch for advanced search",
+      "Message queue (RabbitMQ/SQS) for async processing",
+      "CDN for static assets"
+    ]
+  },
+  "monitoring": {
+    "logs": {
+      "application": "/var/log/smart-portfolio/",
+      "nginx": "/var/log/nginx/",
+      "systemd": "journalctl -u smart-portfolio"
+    },
+    "metrics": [
+      "Response time",
+      "Request count",
+      "Error rate",
+      "CPU usage",
+      "Memory usage",
+      "Disk usage"
+    ],
+    "tools": [
+      "CloudWatch (AWS)",
+      "ELK Stack (Elasticsearch, Logstash, Kibana)",
+      "Prometheus + Grafana"
+    ]
+  },
+  "testing": {
+    "unit": "None (can be added with pytest)",
+    "integration": "API test suite (test_api.py)",
+    "load": "Can be done with Apache JMeter or Locust",
+    "coverage": "To be measured with pytest-cov"
+  },
+  "documentation": {
+    "readme": "README.md",
+    "setup": "SETUP_GUIDE.md",
+    "api": "API_DOCUMENTATION.md",
+    "code": "Inline comments in Python and JavaScript"
+  },
+  "maintenance": {
+    "updateFrequency": "Monthly",
+    "dependencyAudit": "Monthly",
+    "securityUpdates": "As needed (critical: immediate)",
+    "backups": "Daily (S3 versioning)",
+    "monitoring": "24/7 automated alerts"
+  },
+  "roadmap": {
+    "v1.0": {
+      "status": "Complete",
+      "features": [
+        "Basic matching algorithm",
+        "Web UI",
+        "S3 integration",
+        "API endpoints"
+      ]
+    },
+    "v1.1": {
+      "status": "Planned",
+      "features": [
+        "User authentication",
+        "Resume upload",
+        "Advanced search filters",
+        "Batch processing"
+      ]
+    },
+    "v2.0": {
+      "status": "Planned",
+      "features": [
+        "Database integration",
+        "ML-based matching",
+        "Analytics dashboard",
+        "API rate limiting",
+        "Webhooks"
+      ]
+    }
+  },
+  "credits": {
+    "inspiration": "HR departments and recruitment platforms",
+    "technologies": "Flask, AWS, Bootstrap (optional)"
+  },
+  "support": {
+    "email": "support@example.com",
+    "github": "https://github.com/yourorg/smart-portfolio-selector",
+    "documentation": "https://github.com/yourorg/smart-portfolio-selector/wiki",
+    "issues": "https://github.com/yourorg/smart-portfolio-selector/issues"
+  },
+  "changelog": {
+    "1.0.0": {
+      "date": "2024-01-01",
+      "changes": [
+        "Initial release",
+        "Core matching algorithm",
+        "Frontend UI with dark theme",
+        "Flask backend with S3 integration",
+        "API documentation",
+        "Setup guides",
+        "Docker support"
+      ]
+    }
+  }
+}

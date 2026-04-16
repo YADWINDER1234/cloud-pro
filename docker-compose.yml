@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  smart-portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smart-portfolio-selector
+    ports:
+      - "8000:8000"
+    environment:
+      FLASK_ENV: production
+      FLASK_DEBUG: False
+      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      S3_RESUME_URL: ${S3_RESUME_URL:-https://your-bucket.s3.amazonaws.com/resumes.json}
+      PORT: 8000
+      HOST: 0.0.0.0
+    volumes: []
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - smart-portfolio-network
+
+  # Optional: Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    container_name: smart-portfolio-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./static:/app/static:ro
+    depends_on:
+      - smart-portfolio
+    restart: unless-stopped
+    networks:
+      - smart-portfolio-network
+
+networks:
+  smart-portfolio-network:
+    driver: bridge
